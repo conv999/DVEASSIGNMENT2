@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samsung Galaxy Flow | Make space for calm</title>
+  <meta name="description" content="Explore Galaxy Flow, a foldable massage chair student concept. Open, rotate and discover the design in 3D.">
+  <meta name="theme-color" content="#ffffff">
+  <link type="text/css" href="./styles.css" rel="stylesheet">
+  <link rel="icon" href="ar_icon.png" type="image/png">
+  <style>
+    /* All added styling stays here. The exported styles.css is unchanged. */
+    :root { --ink:#111; --muted:#686868; --line:#e5e5e5; --soft:#f5f5f5; --blue:#2189ff; }
+    * { box-sizing:border-box; }
+    html { height:auto; scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { width:100%; height:auto; margin:0; color:var(--ink); background:#fff; font-family:Arial,Helvetica,sans-serif; -webkit-font-smoothing:antialiased; }
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+    button:disabled { cursor:default; opacity:.4; }
+    a { color:inherit; text-decoration:none; }
+    button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid var(--blue); outline-offset:4px; }
+    [hidden] { display:none!important; }
+    .icon { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+    .svg-library { position:absolute; width:0; height:0; overflow:hidden; }
+    .skip-link { position:absolute; top:-60px; left:16px; padding:12px 18px; background:#111; color:#fff; z-index:100; }
+    .skip-link:focus { top:8px; }
+    .site-header { max-width:1440px; margin:auto; min-height:80px; padding:0 42px; display:flex; align-items:center; gap:48px; }
+    .wordmark { font-size:25px; font-weight:900; letter-spacing:-1.3px; line-height:1; }
+    .main-nav { display:flex; align-items:center; gap:27px; font-size:13px; font-weight:700; }
+    .main-nav a { padding:12px 0; }
+    .main-nav a:hover { color:var(--muted); }
+    .header-tools { margin-left:auto; display:flex; align-items:center; gap:9px; }
+    .icon-button { border:0; background:transparent; padding:10px; display:grid; place-items:center; border-radius:50%; position:relative; }
+    .icon-button:hover { background:#f1f1f1; }
+    .icon-button[aria-pressed="true"] { color:#b72d3e; }
+    .icon-button[aria-pressed="true"] .heart-icon { fill:#b72d3e; }
+    .cart-count { position:absolute; top:2px; right:1px; min-width:16px; height:16px; padding:0 4px; display:grid; place-items:center; background:#111; color:#fff; border-radius:20px; font-size:9px; font-weight:bold; }
+    .concept-banner { border-top:1px solid #f2f2f2; background:#f7f7f7; padding:10px 20px; text-align:center; font-size:11px; letter-spacing:.02em; }
+    .concept-banner span { color:#6b6b6b; margin-left:8px; }
+    .product-nav { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(14px); }
+    .product-nav-inner { max-width:1360px; min-height:62px; padding:0 32px; margin:auto; display:flex; align-items:center; gap:24px; }
+    .product-nav-name { font-size:17px; font-weight:700; letter-spacing:-.5px; }
+    .product-nav-links { margin-left:auto; display:flex; align-items:center; gap:27px; font-size:12px; }
+    .product-nav-links a:hover { text-decoration:underline; text-underline-offset:5px; }
+    .small-buy { border:0; border-radius:24px; background:#111; color:#fff; padding:10px 21px; font-size:12px; font-weight:700; }
+    main { max-width:1360px; margin:auto; padding:0 32px; }
+    .breadcrumb { margin:24px 0 22px; display:flex; align-items:center; gap:9px; color:#777; font-size:11px; }
+    .breadcrumb .icon { width:12px; height:12px; }
+    .product-layout { display:grid; grid-template-columns:minmax(0,1.48fr) minmax(320px,1fr); gap:58px; align-items:start; padding-bottom:50px; }
+    .gallery { min-width:0; }
+    .model-stage { position:relative; min-height:490px; height:clamp(490px,42vw,590px); border-radius:24px; overflow:hidden; background:var(--soft); isolation:isolate; }
+    .model-stage:fullscreen { width:100vw; height:100vh; max-height:none; border-radius:0; }
+    #chair { display:block; width:100%; height:100%; background:transparent; --poster-color:transparent; --progress-bar-color:#111; --min-hotspot-opacity:0; touch-action:pan-y; }
+    .stage-top { position:absolute; top:22px; left:24px; right:18px; z-index:2; display:flex; align-items:center; justify-content:space-between; pointer-events:none; }
+    .stage-top button { pointer-events:auto; background:rgba(255,255,255,.8); }
+    .stage-tag { display:flex; align-items:center; gap:7px; font-size:10px; font-weight:700; letter-spacing:1.7px; text-transform:uppercase; color:#525252; }
+    .stage-tag .icon { width:16px; height:16px; }
+    .stage-state { position:absolute; z-index:2; bottom:25px; left:25px; font-size:11px; display:flex; gap:7px; align-items:center; color:#666; }
+    .state-dot { width:6px; height:6px; border-radius:50%; background:#747474; }
+    .stage-state[data-state="open"] .state-dot { background:#46815d; }
+    .stage-state[data-state="moving"] .state-dot { background:var(--blue); animation:pulse 1s ease-in-out infinite; }
+    .stage-help { position:absolute; z-index:2; right:24px; bottom:25px; color:#858585; font-size:10px; }
+    .loading-cover { position:absolute; inset:0; z-index:5; background:var(--soft); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px; text-align:center; gap:13px; }
+    .loading-cover img { width:min(250px,65%); height:240px; object-fit:contain; }
+    .loading-cover strong { font-size:13px; }
+    .loading-cover p { font-size:12px; line-height:1.6; color:#666; margin:0; max-width:280px; }
+    .loader { width:20px; height:20px; border:2px solid #ddd; border-top-color:#111; border-radius:50%; animation:spin .8s linear infinite; }
+    .progress-bar { width:110px; height:3px; max-height:none; top:auto; bottom:94px; border:none; box-shadow:none; background:#d8d8d8; border-radius:3px; z-index:6; }
+    .update-bar { background:#111; }
+    .view-controls { display:flex; gap:12px; justify-content:center; margin:18px 0 0; }
+    .view-button { flex:1; max-width:115px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 8px 9px; display:flex; flex-direction:column; align-items:center; gap:6px; font-size:11px; color:#6c6c6c; transition:border-color .15s,color .15s; }
+    .view-button:hover { border-color:#9a9a9a; }
+    .view-button[aria-pressed="true"] { border:2px solid #111; padding:7px 7px 8px; color:#111; font-weight:700; }
+    .view-thumbnail { width:62px; height:52px; display:flex; align-items:center; justify-content:center; }
+    .view-thumbnail img { display:block; width:100%; height:100%; object-fit:contain; }
+    .view-thumbnail .icon { width:31px; height:31px; color:#b0b0b0; }
+    .animation-controls { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:22px 0 0; }
+    .animation-button { display:flex; align-items:center; justify-content:center; gap:7px; border:1px solid #dedede; border-radius:24px; padding:11px 17px; background:#fff; color:#333; font-size:11px; font-weight:700; }
+    .animation-button .icon { width:16px; height:16px; }
+    .animation-button:hover:not(:disabled) { background:#f3f3f3; }
+    .animation-button.primary-control { background:#111; color:#fff; border-color:#111; }
+    .animation-button.primary-control:hover:not(:disabled) { background:#333; }
+    .gallery-note { margin:12px auto 0; max-width:410px; text-align:center; font-size:10px; color:#8a8a8a; line-height:1.6; }
+    .product-info { padding-top:12px; }
+    .eyebrow { margin:0 0 13px; font-size:10px; text-transform:uppercase; font-weight:700; letter-spacing:2px; color:#666; }
+    h1 { font-size:clamp(38px,3.8vw,54px); font-weight:750; line-height:1.04; letter-spacing:-2.5px; margin:0; }
+    .tagline { margin:19px 0 12px; font-size:21px; font-weight:700; letter-spacing:-.7px; }
+    .description { margin:0; font-size:13px; line-height:1.85; color:#686868; max-width:400px; }
+    .feature-inline { display:flex; flex-wrap:wrap; gap:7px 14px; margin:23px 0 27px; font-size:10px; color:#555; }
+    .feature-inline span { display:flex; align-items:center; gap:5px; }
+    .feature-inline .icon { width:12px; height:12px; }
+    .buy-panel { border-top:1px solid var(--line); padding-top:22px; }
+    .colour-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:12px; margin-bottom:13px; }
+    .colour-heading strong { font-size:13px; }
+    .colour-heading span { color:#777; font-size:11px; }
+    .colour-options { display:flex; gap:11px; }
+    .colour-button { flex:1; display:flex; align-items:center; gap:10px; text-align:left; border:1px solid #dedede; background:#fff; border-radius:12px; padding:13px 12px; font-size:11px; font-weight:700; }
+    .colour-button[aria-pressed="true"] { border:2px solid #111; padding:12px 11px; }
+    .colour-scheme { width:28px; height:28px; flex-shrink:0; border-radius:50%; border:1px solid #0002; overflow:hidden; display:flex; transform:rotate(-35deg); }
+    .colour-scheme i { display:block; width:50%; height:100%; }
+    .scheme-v1 i:first-child { background:#242424; }
+    .scheme-v1 i:last-child { background:#8c1424; }
+    .scheme-v3 i:first-child { background:#d3d4d2; }
+    .scheme-v3 i:last-child { background:#85a238; }
+    .colour-button small { display:block; font-size:9px; font-weight:400; color:#777; margin-top:4px; }
+    .price-row { margin:28px 0 21px; display:flex; align-items:flex-end; justify-content:space-between; gap:15px; }
+    .price-label { font-size:10px; color:#777; margin:0 0 6px; }
+    .price { margin:0; font-size:29px; font-weight:700; letter-spacing:-1px; }
+    .price-note { color:#888; font-size:10px; line-height:1.6; max-width:130px; text-align:right; }
+    .purchase-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .buy-button,.cart-button { padding:14px 18px; border-radius:30px; font-size:12px; font-weight:700; border:1px solid #111; display:flex; justify-content:center; align-items:center; gap:7px; }
+    .buy-button { background:#111; color:#fff; }
+    .buy-button:hover { background:#333; }
+    .cart-button { background:#fff; color:#111; }
+    .cart-button:hover { background:#f4f4f4; }
+    .cart-button .icon { width:15px; height:15px; }
+    .purchase-note { font-size:10px; color:#888; margin:12px 0 22px; line-height:1.6; text-align:center; }
+    .product-details { border-top:1px solid var(--line); }
+    .product-details details { border-bottom:1px solid var(--line); }
+    .product-details summary { display:flex; justify-content:space-between; align-items:center; padding:15px 0; font-size:11px; font-weight:700; cursor:pointer; list-style:none; }
+    .product-details summary::-webkit-details-marker { display:none; }
+    .product-details summary .icon { width:15px; height:15px; }
+    .product-details details[open] summary .icon { transform:rotate(180deg); }
+    .product-details details p { color:#777; font-size:11px; line-height:1.8; margin:0 0 17px; }
+    .Hotspot { background:#fff; border:4px solid #111; box-shadow:0 0 0 3px #fffc; width:17px; height:17px; padding:0; border-radius:50%; }
+    .Hotspot:not([data-visible]) { border:4px solid #111; width:17px; height:17px; opacity:0; }
+    .Hotspot .HotspotAnnotation { font-family:Arial,Helvetica,sans-serif; font-size:11px; font-weight:600; border-radius:7px; padding:9px 12px; max-width:175px; width:max-content; background:#111; color:#fff; box-shadow:0 3px 15px #0002; left:20px; opacity:0; transition:opacity .15s; pointer-events:none; }
+    .Hotspot:hover .HotspotAnnotation,.Hotspot:focus .HotspotAnnotation { opacity:1; }
+    .Hotspot:focus { width:17px; height:17px; border:4px solid var(--blue); }
+    #ar-button { background-color:#fff; left:50%; bottom:58px; z-index:2; font-size:11px; }
+    .design-section { border-top:1px solid var(--line); padding:56px 0 64px; }
+    .section-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:25px; margin-bottom:31px; }
+    .section-intro h2 { font-size:32px; line-height:1.15; letter-spacing:-1.4px; margin:0; max-width:420px; }
+    .section-intro p { font-size:12px; line-height:1.8; color:#777; margin:0; max-width:290px; }
+    .design-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .design-card { padding:27px; border-radius:18px; background:#f6f6f6; min-height:175px; }
+    .design-card .icon { width:28px; height:28px; margin-bottom:20px; }
+    .design-card h3 { margin:0 0 9px; font-size:15px; letter-spacing:-.3px; }
+    .design-card p { color:#777; font-size:11px; line-height:1.8; margin:0; }
+    .site-footer { border-top:1px solid var(--line); padding:27px 42px; max-width:1440px; margin:auto; display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+    .site-footer .wordmark { font-size:20px; }
+    .site-footer p { margin:0; font-size:10px; color:#888; line-height:1.7; }
+    .site-footer a { margin-left:auto; font-size:10px; text-decoration:underline; text-underline-offset:3px; }
+    .toast { position:fixed; left:50%; bottom:28px; z-index:60; transform:translateX(-50%); max-width:calc(100vw - 32px); width:max-content; padding:14px 20px; background:#111; color:#fff; font-size:12px; line-height:1.5; border-radius:12px; box-shadow:0 8px 28px #0003; }
+    dialog { padding:32px; border:0; border-radius:20px; width:min(440px,calc(100vw - 32px)); color:#111; box-shadow:0 20px 90px #0003; }
+    dialog::backdrop { background:#0005; backdrop-filter:blur(3px); }
+    .dialog-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+    .dialog-top h2 { margin:0; font-size:23px; letter-spacing:-.8px; }
+    .dialog-top .icon-button { padding:5px; }
+    dialog p { color:#666; font-size:12px; line-height:1.8; }
+    .dialog-action { width:100%; margin-top:15px; border:0; background:#111; color:#fff; padding:13px; border-radius:25px; font-weight:700; font-size:12px; }
+    .search-field { width:100%; padding:13px 15px; border:1px solid #ccc; border-radius:9px; font-size:13px; }
+    .search-result { margin-top:15px; padding:14px; background:#f5f5f5; border:0; border-radius:10px; text-align:left; width:100%; font-size:13px; font-weight:700; }
+    .search-result small { display:block; font-size:10px; font-weight:400; color:#777; margin-top:5px; }
+    .cart-item { padding:18px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .cart-item strong { font-size:14px; }
+    .cart-item p { margin:5px 0; font-size:11px; }
+    .cart-remove { margin-top:10px; border:0; background:transparent; padding:0; font-size:11px; text-decoration:underline; }
+    .noscript-note { padding:20px; color:#555; background:#f4f4f4; text-align:center; font-size:13px; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes pulse { 50% { opacity:.3; } }
+    @media(max-width:1100px) { .site-header { padding:0 25px; gap:30px; } .main-nav { gap:18px; } .product-layout { gap:32px; grid-template-columns:minmax(0,1.2fr) minmax(305px,1fr); } h1 { font-size:43px; } .model-stage { min-height:460px; height:520px; } }
+    @media(max-width:800px) { .site-header { min-height:67px; gap:20px; padding:0 20px; } .main-nav { display:none; } .header-tools { gap:3px; } .wordmark { font-size:23px; } .concept-banner { font-size:10px; } .concept-banner span { display:none; } .product-nav-inner { padding:0 20px; min-height:58px; } .product-nav-links { gap:16px; } .product-nav-links a { display:none; } .product-nav-name { font-size:15px; } main { padding:0 20px; } .breadcrumb { margin:20px 0; } .product-layout { grid-template-columns:1fr; gap:30px; padding-bottom:38px; } .model-stage { height:480px; min-height:0; } .product-info { padding-top:0; } h1 { font-size:43px; max-width:450px; } .description { max-width:none; } .colour-button { padding:14px; } .colour-button[aria-pressed="true"] { padding:13px; } .buy-button,.cart-button { padding:16px; } .section-intro { flex-direction:column; align-items:flex-start; gap:14px; } .section-intro h2 { font-size:29px; } .section-intro p { max-width:none; } .design-cards { grid-template-columns:1fr; gap:12px; } .design-card { min-height:0; padding:24px; } .design-card .icon { margin-bottom:13px; } .design-section { padding:36px 0 42px; } .site-footer { padding:24px 20px; gap:15px; } .site-footer p { flex-basis:100%; } .site-footer a { margin-left:0; } }
+    @media(max-width:420px) { .model-stage { height:430px; } .stage-help { font-size:9px; right:18px; } .stage-state { left:18px; } .stage-top { left:18px; } .view-controls { gap:8px; } .view-button { font-size:10px; } .view-thumbnail { width:52px; height:45px; } .animation-button { padding:10px 13px; font-size:10px; } h1 { font-size:39px; } .tagline { font-size:20px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } .loader,.state-dot { animation:none!important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#product">Skip to product</a>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.6 4.8a5 5 0 0 0-7.1 0L12 6.3l-1.5-1.5a5 5 0 0 0-7.1 7.1L12 20.5l8.6-8.6a5 5 0 0 0 0-7.1Z"/></symbol>
+    <symbol id="icon-cart" viewBox="0 0 24 24"><path d="M2 3h3l2.2 12h12l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="icon-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="icon-open" viewBox="0 0 24 24"><path d="M5 3v14h14v4M5 17v4M9 5h8m-3-3 3 3-3 3"/></symbol>
+    <symbol id="icon-fold" viewBox="0 0 24 24"><path d="M4 14h16v5H4zM4 9h16v5M9 3h8m-5-3-3 3 3 3"/></symbol>
+    <symbol id="icon-explode" viewBox="0 0 24 24"><path d="m12 7 7 4-7 4-7-4 7-4Zm-7 9 7 4 7-4M12 1v3m0 17v2M1 11h3m16 0h3"/></symbol>
+    <symbol id="icon-rotate" viewBox="0 0 24 24"><path d="M20 9a8 8 0 0 0-14-4L3 8m0-5v5h5M4 15a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-massage" viewBox="0 0 24 24"><path d="M4 18h16M5 14c-3-4 3-5 0-9m7 9c-3-4 3-5 0-9m7 9c-3-4 3-5 0-9"/></symbol>
+    <symbol id="icon-remote" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1"/><path d="M10 12h4m-4 4h4"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="Samsung Galaxy Flow home">SAMSUNG</a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#product">Shop</a><a href="#design">Design</a><a href="#details">Product details</a><a href="#" onclick="showDialog('supportDialog'); return false;">Support</a></nav>
+    <div class="header-tools">
+      <button class="icon-button" aria-label="Search this product" onclick="showDialog('searchDialog')"><svg class="icon"><use href="#icon-search"/></svg></button>
+      <button class="icon-button" id="wishlistButton" aria-label="Save to wishlist" aria-pressed="false" onclick="toggleWishlist()"><svg class="icon heart-icon"><use href="#icon-heart"/></svg></button>
+      <button class="icon-button" aria-label="Open demo shopping cart" onclick="openCart()"><svg class="icon"><use href="#icon-cart"/></svg><span class="cart-count" id="cartCount" hidden>0</span></button>
+    </div>
+  </header>
+  <div class="concept-banner">A little space. A little time. All yours.<span>Explore the Galaxy Flow design concept.</span></div>
+  <div class="product-nav"><div class="product-nav-inner"><a class="product-nav-name" href="#product">Galaxy Flow</a><nav class="product-nav-links" aria-label="Product navigation"><a href="#product">Overview</a><a href="#design">Design</a><a href="#details">Details</a><button class="small-buy" onclick="buyNow()">Buy now</button></nav></div></div>
+
+  <main>
+    <div class="breadcrumb"><a href="#product">Home</a><svg class="icon"><use href="#icon-chevron"/></svg><a href="#product">Lifestyle</a><svg class="icon"><use href="#icon-chevron"/></svg><span>Galaxy Flow</span></div>
+    <section class="product-layout" id="product" aria-labelledby="productTitle">
+      <div class="gallery">
+        <div class="model-stage" id="modelStage">
+          <div class="stage-top"><span class="stage-tag"><svg class="icon"><use href="#icon-cube"/></svg>Explore in 3D</span><button class="icon-button" id="fullscreenButton" aria-label="Expand 3D viewer" onclick="toggleFullscreen()"><svg class="icon"><use href="#icon-expand"/></svg></button></div>
+          <!-- Original model, hotspot coordinates and exported files are preserved. -->
+          <model-viewer id="chair" src="galaxy-flow.glb" ar ar-modes="scene-viewer webxr quick-look" camera-controls tone-mapping="neutral" poster="poster.png" shadow-intensity="1" shadow-softness="1" animation-name="chair_open" animation-crossfade-duration="0" variant-name="V3" camera-orbit="145deg 65deg 1.65m" camera-target="0.11m 0.09m 0m" field-of-view="30deg" min-camera-orbit="auto 5deg 0.7m" max-camera-orbit="auto 175deg 10m" interaction-prompt="none" disable-pan loading="eager" reveal="auto" alt="An interactive 3D model of the Samsung Galaxy Flow foldable massage chair">
+            <button id="remoteHotspot" class="Hotspot" slot="hotspot-6" data-surface="6 0 2022 2023 2024 -4.094 4.302 0.792" data-visibility-attribute="visible" aria-label="Remote"><div class="HotspotAnnotation">Remote</div></button>
+            <button id="massageHotspot" class="Hotspot" slot="hotspot-9" data-surface="0 0 9576 9577 9578 -0.375 11.054 -9.678" data-visibility-attribute="visible" aria-label="Pneumatic Massage Node" hidden><div class="HotspotAnnotation">Pneumatic Massage Node</div></button>
+            <div class="progress-bar hide" slot="progress-bar"><div class="update-bar"></div></div>
+            <button slot="ar-button" id="ar-button" hidden>View in your space</button>
+            <div id="ar-prompt"><img src="ar_hand_prompt.png" alt="Move your device to place the chair"></div>
+          </model-viewer>
+          <div class="stage-state" id="stageState" data-state="closed" aria-live="polite"><span class="state-dot"></span><span id="stateText">Folded</span></div>
+          <span class="stage-help" id="viewHelp">Drag to rotate · Scroll to zoom</span>
+          <div class="loading-cover" id="loadingCover"><img src="poster.png" alt="Galaxy Flow in its folded form"><span class="loader" id="loadingSpinner"></span><strong id="loadingTitle">Meet your moment of calm.</strong><p id="loadingMessage">Loading the interactive chair…</p><button class="animation-button" id="retryButton" onclick="location.reload()" hidden>Try again</button></div>
+        </div>
+        <div class="view-controls" role="group" aria-label="Chair camera views">
+          <button class="view-button" id="frontView" data-view="front" aria-pressed="false" onclick="setView('front')" disabled><span class="view-thumbnail"><svg class="icon"><use href="#icon-open"/></svg><img id="frontThumbnail" alt="Chair viewed from the front" hidden></span><span>Front</span></button>
+          <button class="view-button" id="backView" data-view="back" aria-pressed="false" onclick="setView('back')" disabled><span class="view-thumbnail"><svg class="icon"><use href="#icon-open"/></svg><img id="backThumbnail" alt="Chair viewed from the back" hidden></span><span>Back</span></button>
+          <button class="view-button" id="bottomView" data-view="bottom" aria-pressed="false" onclick="setView('bottom')" disabled><span class="view-thumbnail"><svg class="icon"><use href="#icon-fold"/></svg><img id="bottomThumbnail" alt="Chair viewed from underneath" hidden></span><span>Bottom</span></button>
+          <button class="view-button" id="freeView" data-view="free" aria-pressed="true" onclick="setView('free')" disabled><span class="view-thumbnail"><svg class="icon"><use href="#icon-rotate"/></svg><img id="freeThumbnail" alt="Chair viewed from a three-quarter angle" hidden></span><span>Free view</span></button>
+        </div>
+        <div class="animation-controls" role="group" aria-label="Chair animation controls">
+          <button class="animation-button primary-control" id="openButton" onclick="openChair()" disabled><svg class="icon"><use href="#icon-open"/></svg>Open chair</button>
+          <button class="animation-button" id="closeButton" onclick="closeChair()" disabled><svg class="icon"><use href="#icon-fold"/></svg>Close chair</button>
+          <button class="animation-button" id="explodeButton" aria-pressed="false" onclick="toggleExploded()" disabled><svg class="icon"><use href="#icon-explode"/></svg><span id="explodeText">Exploded view</span></button>
+        </div>
+        <p class="gallery-note" id="galleryNote">Open the chair to explore its features and exploded view.</p>
+      </div>
+      <div class="product-info">
+        <p class="eyebrow">Foldable massage chair · Student concept</p>
+        <h1 id="productTitle">Samsung<br>Galaxy Flow</h1>
+        <p class="tagline">Make space for calm.</p>
+        <p class="description">Your pause, reimagined. A sculpted massage chair that unfolds for a moment of relaxation, then folds into a compact form when your day moves on.</p>
+        <div class="feature-inline"><span><svg class="icon"><use href="#icon-check"/></svg>Foldable design</span><span><svg class="icon"><use href="#icon-check"/></svg>Pneumatic massage concept</span><span><svg class="icon"><use href="#icon-check"/></svg>Integrated remote</span></div>
+        <div class="buy-panel">
+          <div class="colour-heading"><strong>Choose your colour</strong><span id="selectedColour">Silver / Lime</span></div>
+          <div class="colour-options" role="group" aria-label="Material colour schemes">
+            <button class="colour-button" id="variantV1" data-variant="V1" aria-pressed="false" onclick="VBtn01()" disabled><span class="colour-scheme scheme-v1" aria-hidden="true"><i></i><i></i></span><span>Black / Burgundy<small>V1</small></span></button>
+            <button class="colour-button" id="variantV3" data-variant="V3" aria-pressed="true" onclick="VBtn03()" disabled><span class="colour-scheme scheme-v3" aria-hidden="true"><i></i><i></i></span><span>Silver / Lime<small>V3</small></span></button>
+          </div>
+          <div class="price-row"><div><p class="price-label">Concept price</p><p class="price" id="productPrice">$0.001</p></div><span class="price-note">Design prototype.<br>Not available for sale.</span></div>
+          <div class="purchase-actions"><button class="cart-button" onclick="addToCart()"><svg class="icon"><use href="#icon-cart"/></svg>Add to cart</button><button class="buy-button" onclick="buyNow()">Buy now</button></div>
+          <p class="purchase-note">Try the shopping experience. No payment will be processed.</p>
+        </div>
+        <div class="product-details" id="details">
+          <details><summary>The idea behind Flow<svg class="icon"><use href="#icon-down"/></svg></summary><p>Elderly people tend to have blood flow issues when sitting down, causing a pain in their leg when down for too long. The Pneumatic Nodes help to keep blood flowing throughout the whole seating session. Designed to support those with constant aches, strain and cardiovascular issues.</p></details>
+          <details><summary>Explore the design<svg class="icon"><use href="#icon-down"/></svg></summary><p>Open the chair, then choose Exploded view to see the separate components. Reassemble before closing. Hover over or focus the feature markers to read their labels.</p></details>
+          <details><summary>About this project<svg class="icon"><use href="#icon-down"/></svg></summary><p>Galaxy Flow is a school design project inspired by Samsung. The price and shopping controls are for demonstration only. This is not an official Samsung product or store.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="design-section" id="design" aria-labelledby="designTitle">
+      <div class="section-intro"><h2 id="designTitle">Thoughtfully made.<br>Simply unfolded.</h2><p>Explore the details that turn a compact object into a personal moment of calm.</p></div>
+      <div class="design-cards">
+        <article class="design-card"><svg class="icon"><use href="#icon-fold"/></svg><h3>Room for your routine.</h3><p>The hinged backrest folds down into a compact silhouette. Open it in the viewer to see the transformation.</p></article>
+        <article class="design-card"><svg class="icon"><use href="#icon-massage"/></svg><h3>A closer look at comfort.</h3><p>Explore the Pneumatic Massage Node marker when the chair is fully open. The exploded view reveals the design's separate layers.</p></article>
+        <article class="design-card"><svg class="icon"><use href="#icon-remote"/></svg><h3>Control, within reach.</h3><p>An integrated remote sits alongside the chair. Rotate the model to discover its place in the complete design.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="wordmark" href="#">SAMSUNG</a><p>Galaxy Flow · Student design concept.<br>Not affiliated with Samsung. Demonstration only; no orders or payments are processed.</p><a href="#product">Back to product</a></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="buyDialog"><div class="dialog-top"><h2>This is an Aaron Jai production.</h2><button class="icon-button" aria-label="Close purchase message" onclick="closeDialog('buyDialog')"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>You ain't buying this</p><p id="buySelection">Selected: Silver / Lime</p><button class="dialog-action" onclick="closeDialog('buyDialog')">Keep exploring</button></dialog>
+  <dialog id="cartDialog"><div class="dialog-top"><h2>Your cart</h2><button class="icon-button" aria-label="Close cart" onclick="closeDialog('cartDialog')"><svg class="icon"><use href="#icon-close"/></svg></button></div><p id="emptyCart">Your demo cart is empty. Find your favourite colour and add Galaxy Flow.</p><div class="cart-item" id="cartItem" hidden><strong>Samsung Galaxy Flow</strong><p id="cartColour"></p><p id="cartQuantity"></p><p id="cartTotal"></p><button class="cart-remove" onclick="clearCart()">Remove from cart</button></div><p>Demo only. No order will be placed.</p><button class="dialog-action" onclick="closeDialog('cartDialog')">Continue exploring</button></dialog>
+  <dialog id="searchDialog"><div class="dialog-top"><h2>Find your Flow.</h2><button class="icon-button" aria-label="Close search" onclick="closeDialog('searchDialog')"><svg class="icon"><use href="#icon-close"/></svg></button></div><label for="searchInput" class="eyebrow">Search this concept</label><input class="search-field" id="searchInput" type="search" placeholder="Try Galaxy Flow" oninput="searchProduct()"><button class="search-result" id="searchResult" onclick="closeDialog('searchDialog'); document.getElementById('product').scrollIntoView({behavior:'smooth'});">Samsung Galaxy Flow<small>Foldable massage chair · View product</small></button><p id="noSearchResult" hidden>No match in this single-product concept. Try “Flow”, “chair” or “Samsung”.</p></dialog>
+  <dialog id="supportDialog"><div class="dialog-top"><h2>Need a little guidance?</h2><button class="icon-button" aria-label="Close support" onclick="closeDialog('supportDialog')"><svg class="icon"><use href="#icon-close"/></svg></button></div><p>Choose <strong>Open chair</strong> to begin. The first opening includes a full spin; later openings use the ordinary folding motion.</p><p>Choose <strong>Free view</strong> to rotate with your mouse or finger. Exploded view is available when the chair is open. Reassemble it before closing.</p><p>This school-project page does not offer real product support or purchasing.</p><button class="dialog-action" onclick="closeDialog('supportDialog')">Got it</button></dialog>
+  <noscript><p class="noscript-note">Enable JavaScript to use the 3D model and demo controls.</p></noscript>
+
+  <!-- The original exported progress-bar script is left unchanged. -->
+  <script src="script.js"></script>
+  <script id="flow-code">
+    // All added code stays in index.html. These use the lesson's model-viewer
+    // cameraOrbit, cameraTarget, variantName, animationName, play and pause.
+    const chair = document.getElementById('chair');
+    const massageHotspot = document.getElementById('massageHotspot');
+    const remoteHotspot = document.getElementById('remoteHotspot');
+    let chairState = 'closed';
+    let hasOpened = false;
+    let isMoving = false;
+    let modelReady = false;
+    let makingThumbnails = false;
+    let pendingState = null;
+    let selectedVariant = 'V3';
+    let currentView = 'free';
+    let cartQuantity = 0;
+    let cartVariant = 'V3';
+    let toastTimer;
+
+    // Change this number if you choose a different project price.
+    const price = 0.001;
+    const colourNames = { V1:'Black / Burgundy', V3:'Silver / Lime' };
+    const viewAngles = { front:'180deg 80deg', back:'0deg 80deg', bottom:'180deg 170deg', free:'145deg 65deg' };
+    const viewButtons = Array.from(document.querySelectorAll('.view-button'));
+    const colourButtons = Array.from(document.querySelectorAll('.colour-button'));
+
+    function money(amount) { return '$' + amount.toLocaleString('en-SG', {minimumFractionDigits:3, maximumFractionDigits:3}); }
+    document.getElementById('productPrice').textContent = money(price);
+
+    // Show the massage marker only when fully open, assembled and stationary.
+    function updateHotspots() {
+      massageHotspot.hidden = !modelReady || makingThumbnails || isMoving || chairState !== 'open';
+      remoteHotspot.hidden = !modelReady || makingThumbnails || isMoving;
+    }
+
+    function updateControls() {
+      const blocked = !modelReady || isMoving;
+      document.getElementById('openButton').disabled = blocked || chairState !== 'closed';
+      document.getElementById('closeButton').disabled = blocked || chairState !== 'open';
+      document.getElementById('explodeButton').disabled = blocked || chairState === 'closed';
+      document.getElementById('explodeButton').setAttribute('aria-pressed', String(chairState === 'exploded'));
+      document.getElementById('explodeText').textContent = chairState === 'exploded' ? 'Reassemble' : 'Exploded view';
+      document.getElementById('fullscreenButton').disabled = blocked;
+      viewButtons.forEach(button => button.disabled = blocked);
+      colourButtons.forEach(button => button.disabled = !modelReady || makingThumbnails);
+      chair.cameraControls = modelReady && !isMoving && currentView === 'free';
+      document.getElementById('stageState').dataset.state = isMoving ? 'moving' : chairState;
+      if (!isMoving) document.getElementById('stateText').textContent = {closed:'Folded',open:'Unfolded',exploded:'Exploded view'}[chairState];
+      document.getElementById('galleryNote').textContent = chairState === 'closed'
+        ? 'Open the chair to explore its features and exploded view.'
+        : chairState === 'exploded' ? 'Reassemble the chair before closing it.'
+        : 'Hover over a marker to discover a detail, or explore the exploded view.';
+      updateHotspots();
+    }
+
+    function setOrbit(orbit) { chair.cameraOrbit = orbit; }
+    function setTarget(target) { chair.cameraTarget = target; }
+
+    // Measurements from this GLB, in metres. This helper leaves a little room
+    // around every component, including on narrow screens and during the spin.
+    const chairBounds = {
+      closed: {min:[-0.249,0,-0.180], max:[0.469,0.164,0.166]},
+      open: {min:[-0.249,0,-0.180], max:[0.469,0.415,0.204]},
+      exploded: {min:[-0.364,-0.055,-0.191], max:[0.469,0.459,0.309]}
+    };
+    function frameChair(view, state) {
+      const aspect = chair.clientWidth / Math.max(chair.clientHeight, 1) || 1;
+      const tangent = Math.tan(15 * Math.PI / 180);
+      let target, distance;
+      if (state === 'spin') {
+        target = [0,0.21,0];
+        distance = Math.hypot(0.52,0.21) / Math.sin(Math.atan(tangent * Math.min(aspect,1)));
+      } else {
+        const box = chairBounds[state];
+        target = box.min.map((value,index) => (value + box.max[index]) / 2);
+        const angles = viewAngles[view].split(' ').map(value => parseFloat(value) * Math.PI / 180);
+        const [theta,phi] = angles;
+        const backward = [Math.sin(phi)*Math.sin(theta),Math.cos(phi),Math.sin(phi)*Math.cos(theta)];
+        const right = [Math.cos(theta),0,-Math.sin(theta)];
+        const up = [-Math.cos(phi)*Math.sin(theta),Math.sin(phi),-Math.cos(phi)*Math.cos(theta)];
+        const dot = (a,b) => a.reduce((sum,value,index) => sum + value*b[index],0);
+        distance = 0.8;
+        for (const x of [box.min[0],box.max[0]]) {
+          for (const y of [box.min[1],box.max[1]]) {
+            for (const z of [box.min[2],box.max[2]]) {
+              const point = [x-target[0],y-target[1],z-target[2]];
+              const depth = dot(point,backward);
+              distance = Math.max(distance, depth + Math.abs(dot(point,right))/(tangent*aspect), depth + Math.abs(dot(point,up))/tangent);
+            }
+          }
+        }
+      }
+      setTarget(target.map(value => value.toFixed(3) + 'm').join(' '));
+      setOrbit(viewAngles[view] + ' ' + (distance * 1.16).toFixed(3) + 'm');
+    }
+
+    function setView(name) {
+      if (!modelReady || isMoving || !viewAngles[name]) return;
+      currentView = name;
+      frameChair(name, chairState);
+      viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === name)));
+      document.getElementById('viewHelp').textContent = name === 'free' ? 'Drag to rotate · Scroll to zoom' : 'Choose Free view to rotate';
+      updateControls();
+    }
+
+    function chooseVariant(name) {
+      if (!modelReady || makingThumbnails || !colourNames[name]) return;
+      selectedVariant = name;
+      chair.variantName = name;
+      document.getElementById('selectedColour').textContent = colourNames[name];
+      colourButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.variant === name)));
+    }
+    function VBtn01() { chooseVariant('V1'); }
+    function VBtn03() { chooseVariant('V3'); }
+    function nextPaint() { return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); }
+
+    async function runAnimation(name, endState, label) {
+      if (!modelReady || isMoving) return;
+      if (!chair.availableAnimations.includes(name)) { notify('This animation is missing from the model.'); return; }
+      isMoving = true;
+      pendingState = null;
+      document.getElementById('stateText').textContent = label;
+      updateControls();
+      const motionBounds = name === 'chair_explode' || name === 'chair_assemble' ? 'exploded' : name === 'chair_open_spin' ? 'spin' : 'open';
+      frameChair(currentView, motionBounds);
+      try {
+        chair.pause();
+        chair.animationName = name;
+        await chair.updateComplete;
+        chair.currentTime = 0;
+        await nextPaint();
+        pendingState = endState;
+        chair.play({repetitions:1});
+      } catch (error) {
+        pendingState = null;
+        isMoving = false;
+        updateControls();
+        notify('The animation could not play. Please try again.');
+        console.error(error);
+      }
+    }
+    function openChair() {
+      if (!modelReady || isMoving || chairState !== 'closed') return;
+      const name = hasOpened ? 'chair_open' : 'chair_open_spin';
+      return runAnimation(name, 'open', name === 'chair_open_spin' ? 'Unfolding with a little flourish…' : 'Unfolding…');
+    }
+    function closeChair() {
+      if (!modelReady || isMoving || chairState !== 'open') return;
+      return runAnimation('chair_close', 'closed', 'Folding…');
+    }
+    function toggleExploded() {
+      if (!modelReady || isMoving || chairState === 'closed') return;
+      return chairState === 'exploded'
+        ? runAnimation('chair_assemble', 'open', 'Reassembling…')
+        : runAnimation('chair_explode', 'exploded', 'Exploring the components…');
+    }
+    chair.addEventListener('finished', function () {
+      if (!isMoving || pendingState === null) return;
+      if (chair.currentTime + 0.03 < chair.duration) return;
+      chair.pause();
+      chairState = pendingState;
+      pendingState = null;
+      isMoving = false;
+      if (chair.animationName === 'chair_open_spin') hasOpened = true;
+      chair.variantName = selectedVariant;
+      updateControls();
+      setView(currentView);
+    });
+
+    // Render the actual chair thumbnails into memory: no added image files.
+    async function makeViewThumbnails() {
+      if (typeof chair.toBlob !== 'function') return;
+      makingThumbnails = true;
+      updateHotspots();
+      try {
+        chair.pause();
+        chair.animationName = 'chair_open';
+        await chair.updateComplete;
+        chair.currentTime = chair.duration;
+        chair.variantName = 'V3';
+        for (const name of ['front','back','bottom','free']) {
+          frameChair(name, 'open');
+          chair.jumpCameraToGoal();
+          await nextPaint();
+          await new Promise(resolve => setTimeout(resolve, 110));
+          const image = document.getElementById(name + 'Thumbnail');
+          const blob = await chair.toBlob({mimeType:'image/png',idealAspect:false});
+          image.src = URL.createObjectURL(blob);
+          image.hidden = false;
+          image.previousElementSibling.hidden = true;
+        }
+      } catch (error) {
+        console.warn('View thumbnails could not be captured on this device.', error);
+        notify('Some view thumbnails could not be generated. You can still use the camera buttons.');
+      } finally {
+        chair.pause();
+        chair.animationName = 'chair_open';
+        await chair.updateComplete;
+        chair.currentTime = 0;
+        chair.variantName = selectedVariant;
+        makingThumbnails = false;
+      }
+    }
+    async function prepareChair() {
+      chair.pause();
+      chair.animationName = 'chair_open';
+      await chair.updateComplete;
+      chair.currentTime = 0;
+      chair.variantName = selectedVariant;
+      remoteHotspot.hidden = true;
+      massageHotspot.hidden = true;
+      chair.dismissPoster();
+      document.getElementById('loadingMessage').textContent = 'Preparing your 3D views…';
+      await makeViewThumbnails();
+      chairState = 'closed';
+      modelReady = true;
+      updateControls();
+      setView('free');
+      chair.jumpCameraToGoal();
+      await nextPaint();
+      document.getElementById('loadingCover').hidden = true;
+      document.getElementById('ar-button').hidden = !chair.canActivateAR;
+    }
+    chair.addEventListener('load', prepareChair, {once:true});
+    function showModelError(message) {
+      modelReady = false;
+      isMoving = false;
+      pendingState = null;
+      updateControls();
+      document.getElementById('loadingCover').hidden = false;
+      document.getElementById('loadingSpinner').hidden = true;
+      document.getElementById('loadingTitle').textContent = 'The 3D chair could not load.';
+      document.getElementById('loadingMessage').textContent = message || 'Keep galaxy-flow.glb beside index.html and open the folder through a web server, such as XAMPP.';
+      document.getElementById('retryButton').hidden = false;
+    }
+    chair.addEventListener('error', function () { showModelError(); });
+    window.addEventListener('resize', function () { if (modelReady && !isMoving) setView(currentView); });
+    document.addEventListener('fullscreenchange', function () { if (modelReady && !isMoving) setView(currentView); });
+    updateControls();
+
+    function notify(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.hidden = true, 3500);
+    }
+    function showDialog(id) {
+      const dialog = document.getElementById(id);
+      if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); }
+      else dialog.setAttribute('open', '');
+    }
+    function closeDialog(id) {
+      const dialog = document.getElementById(id);
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    }
+    document.querySelectorAll('dialog').forEach(dialog => {
+      dialog.addEventListener('click', event => { if (event.target === dialog) closeDialog(dialog.id); });
+    });
+    function buyNow() {
+      document.getElementById('buySelection').textContent = 'Selected: ' + colourNames[selectedVariant] + ' · ' + money(price);
+      showDialog('buyDialog');
+    }
+    function toggleWishlist() {
+      const button = document.getElementById('wishlistButton');
+      const saved = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(saved));
+      button.setAttribute('aria-label', saved ? 'Remove from wishlist' : 'Save to wishlist');
+      notify(saved ? 'Galaxy Flow saved to your demo wishlist.' : 'Galaxy Flow removed from your demo wishlist.');
+    }
+    function addToCart() {
+      if (cartQuantity > 0 && cartVariant !== selectedVariant) cartQuantity = 0;
+      cartVariant = selectedVariant;
+      cartQuantity = Math.min(cartQuantity + 1, 9);
+      updateCart();
+      notify('Galaxy Flow · ' + colourNames[cartVariant] + ' added to your demo cart.');
+    }
+    function updateCart() {
+      document.getElementById('cartCount').textContent = String(cartQuantity);
+      document.getElementById('cartCount').hidden = cartQuantity === 0;
+      document.getElementById('emptyCart').hidden = cartQuantity > 0;
+      document.getElementById('cartItem').hidden = cartQuantity === 0;
+      document.getElementById('cartColour').textContent = colourNames[cartVariant];
+      document.getElementById('cartQuantity').textContent = 'Quantity: ' + cartQuantity;
+      document.getElementById('cartTotal').textContent = 'Demo total: ' + money(price * cartQuantity);
+    }
+    function openCart() { updateCart(); showDialog('cartDialog'); }
+    function clearCart() { cartQuantity = 0; updateCart(); notify('Your demo cart is now empty.'); }
+    function searchProduct() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const matches = !query || 'samsung galaxy flow foldable massage chair lifestyle'.includes(query);
+      document.getElementById('searchResult').hidden = !matches;
+      document.getElementById('noSearchResult').hidden = matches;
+    }
+    async function toggleFullscreen() {
+      const stage = document.getElementById('modelStage');
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (stage.requestFullscreen) await stage.requestFullscreen();
+        else notify('Fullscreen is not available in this browser.');
+      } catch (error) { notify('Fullscreen is not available in this view.'); }
+    }
+  </script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js" onerror="showModelError('The 3D viewer could not download. Check your internet connection and try again.')"></script>
+</body>
+</html>
